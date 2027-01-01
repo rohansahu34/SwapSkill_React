@@ -30,4 +30,5 @@ data/*.sqlite-*
 .env.*
 !.env.example
 data/*.json
+!data/profiles.json
 

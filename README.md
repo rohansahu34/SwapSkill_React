@@ -23,7 +23,7 @@ Open `http://localhost:5174`. The development command starts Vite and the Socket
 
 - `src/App.jsx` contains the React UI and client-side state.
 - `server.js` contains the Express and Socket.IO server and SQLite queries.
-- `data/skillswap.sqlite` is the local database. Existing `profiles.json` and `messages.json` files are imported when the database is first created.
+- `data/skillswap.sqlite` is the local database. `data/profiles.json` contains fictional Indian demo profiles and is imported on server startup; private local `messages.json` data stays out of Git.
 - `DEPLOYMENT.md`, `Dockerfile`, and `docker-compose.yml` describe production setup.
 - `render.yaml` configures a free Render demo deployment. Its SQLite data is temporary; see `DEPLOYMENT.md` before using it.
 

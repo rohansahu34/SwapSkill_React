@@ -91,8 +91,13 @@ async function readLegacyJson(file, fallback) {
 
 async function importLegacyFiles() {
   const profiles = await readLegacyJson('profiles.json', [])
+  const updateUnownedProfile = database.prepare('UPDATE profiles SET data = ? WHERE id = ? AND owner_user_id IS NULL')
   const insertProfile = database.prepare('INSERT OR IGNORE INTO profiles(id, data) VALUES (?, ?)')
-  for (const profile of [...profiles].reverse()) insertProfile.run(String(profile.id), JSON.stringify(profile))
+  for (const profile of [...profiles].reverse()) {
+    const serialized = JSON.stringify(profile)
+    updateUnownedProfile.run(serialized, String(profile.id))
+    insertProfile.run(String(profile.id), serialized)
+  }
 
   const conversations = await readLegacyJson('messages.json', {})
   const insertMessage = database.prepare('INSERT OR IGNORE INTO messages(id, conversation_id, created_at, data, recipient_profile_id) VALUES (?, ?, ?, ?, ?)')
