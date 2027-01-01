@@ -25,5 +25,6 @@ Open `http://localhost:5174`. The development command starts Vite and the Socket
 - `server.js` contains the Express and Socket.IO server and SQLite queries.
 - `data/skillswap.sqlite` is the local database. Existing `profiles.json` and `messages.json` files are imported when the database is first created.
 - `DEPLOYMENT.md`, `Dockerfile`, and `docker-compose.yml` describe production setup.
+- `render.yaml` configures a free Render demo deployment. Its SQLite data is temporary; see `DEPLOYMENT.md` before using it.
 
 The app is an interview learning project. Authentication uses server-side sessions and hashed passwords; it does not yet include email verification or password recovery.

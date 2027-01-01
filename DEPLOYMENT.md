@@ -10,7 +10,13 @@ docker compose up --build
 
 Open `http://localhost:3001`. Docker Compose keeps the SQLite file in the `skillswap-data` volume so it survives container restarts.
 
-## Host it on a Docker platform
+## Deploy to Render
+
+The repository includes `render.yaml` so Render can build and run the full app as one web service. In Render, choose **New + → Blueprint**, connect `rohansahu34/SwapSkill_React`, and apply the `swapskill-react` service. Render builds the included Dockerfile; Express serves the React app and Socket.IO uses the same service.
+
+The free web service is suitable for a demo. It can sleep while idle and has an ephemeral filesystem, so the SQLite database and all accounts, profiles, chats, and swap requests can be erased when the service restarts or redeploys. Do not use this free setup for real users or data that must persist. Render's free plan does not support persistent disks.
+
+## Host it on a Docker platform with persistent storage
 
 Create a web service from this repository using the included `Dockerfile`. Enable WebSocket connections and attach persistent writable storage at `/app/data`. Set these environment variables:
 

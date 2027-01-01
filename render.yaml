@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: swapskill-react
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /app/data/skillswap.sqlite
